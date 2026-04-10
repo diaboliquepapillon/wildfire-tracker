@@ -125,6 +125,17 @@ Add screenshots to `docs/` and reference them here:
 - Set `VITE_API_BASE_URL` to your deployed backend URL
 - Set secure backend env vars in deployment provider dashboard
 
+### Netlify (frontend)
+
+The repo includes [`netlify.toml`](netlify.toml): build base `client`, publish `client/dist`, Node 22, and SPA redirects for Vite.
+
+1. In [Netlify](https://app.netlify.com): **Add new site** → **Import an existing project** → connect this Git repo.
+2. Netlify should auto-detect settings from `netlify.toml` (no need to change build command or publish directory unless you override the base).
+3. Under **Site configuration → Environment variables**, add:
+   - `VITE_API_BASE_URL` — full origin of your deployed API, e.g. `https://your-api.onrender.com` (no path, no trailing slash).
+4. Deploy the API first, then set `CLIENT_ORIGIN` on the server to your Netlify site URL (e.g. `https://your-app.netlify.app`) so CORS allows the browser.
+5. Redeploy the Netlify site after changing env vars (Vite bakes `VITE_*` in at build time).
+
 ## Common mistakes to avoid
 
 - Calling external wildfire APIs directly from frontend (exposes keys + CORS issues)

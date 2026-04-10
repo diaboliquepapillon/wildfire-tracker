@@ -1,0 +1,16 @@
+# Netlify hosts the Vite React app in client/. The Express API must be deployed
+# separately; set VITE_API_BASE_URL in Netlify to that API origin (no trailing slash).
+
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA fallback so direct loads and refreshes on client routes work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
